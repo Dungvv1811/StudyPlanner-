@@ -7,9 +7,10 @@ deadlines, and schedules.
 
 ## Team Members
 - Member 1: VAN DUNG VU
-- Member 2:
-- Member 3:
-- Member 4:
+- Member 2:Elliot Jost
+- Member 3:Ngor Ruot
+- Member 4:Phuc Le
+- Member 5:Seungwon Lee
 
 ## Technologies
 - Expo
