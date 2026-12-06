@@ -3,11 +3,11 @@ import { SymbolView } from 'expo-symbols';
 import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ExternalLink } from '@/components/external-link';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Collapsible } from '@/components/ui/collapsible';
-import { WebBadge } from '@/components/web-badge';
+import { ExternalLink } from '@/assets/components/external-link';
+import { ThemedText } from '@/assets/components/themed-text';
+import { ThemedView } from '@/assets/components/themed-view';
+import { Collapsible } from '@/assets/components/ui/collapsible';
+import { WebBadge } from '@/assets/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
