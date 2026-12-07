@@ -65,7 +65,7 @@ const sortedTasks = [...tasks].sort((a, b) => {
       ) : tasks.length === 0 ? (
         <Text style={styles.emptyText}>No tasks yet. Add your first task!</Text>
       ) : (
-        tasks.map((task) => (
+        sortedTasks.map((task) => (
           <View key={task.id} style={styles.taskCard}>
             <Text style={styles.taskTitle}>{task.title}</Text>
 
