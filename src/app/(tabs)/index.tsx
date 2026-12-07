@@ -34,7 +34,7 @@ const sortedTasks = [...tasks].sort((a, b) => {
       <View style={styles.summary}>
         <TouchableOpacity
           style={styles.completedButton}
-          onPress={() => router.push("/completed")}
+          onPress={() => router.push("/(tabs)/completed")}
         >
           <Text style={styles.buttonText}>View Completed Tasks →</Text>
         </TouchableOpacity>
