@@ -12,6 +12,18 @@ export default function HomeScreen() {
   const { tasks, deleteTask, toggleTask, loading } = useTasks();
   const router = useRouter();
 
+  // Sort tasks by due date
+const sortedTasks = [...tasks].sort((a, b) => {
+  // Incomplete tasks appear first
+  if (a.completed !== b.completed) {
+    return Number(a.completed) - Number(b.completed);
+  }
+
+  // Earliest due date appears first
+  return a.dueDate.localeCompare(b.dueDate);
+});
+
+  
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
