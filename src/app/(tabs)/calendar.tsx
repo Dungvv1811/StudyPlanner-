@@ -1,7 +1,6 @@
-
-import { useMemo, useState } from "react";
+import { useTasks } from "@/context/TaskContext";
 import { useRouter } from "expo-router";
-import { Calendar, DateData } from "react-native-calendars";
+import { useMemo, useState } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -9,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useTasks } from "@/context/TaskContext";
+import { Calendar, DateData } from "react-native-calendars";
 
 export default function CalendarScreen() {
   const { tasks } = useTasks();
@@ -20,8 +19,7 @@ export default function CalendarScreen() {
 
   // Get tasks for the selected date
   const selectedTasks = useMemo(
-    () =>
-      tasks.filter((task) => task.dueDate === selectedDate),
+    () => tasks.filter((task) => task.dueDate === selectedDate),
     [tasks, selectedDate]
   );
 
@@ -55,9 +53,7 @@ export default function CalendarScreen() {
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.heading}>Study Calendar</Text>
-      <Text style={styles.subtitle}>
-        View your tasks by due date.
-      </Text>
+      <Text style={styles.subtitle}>View your tasks by due date.</Text>
 
       <View style={styles.calendarCard}>
         <Calendar
@@ -74,28 +70,18 @@ export default function CalendarScreen() {
         />
       </View>
 
-      <Text style={styles.sectionTitle}>
-        Tasks for {selectedDate}
-      </Text>
+      <Text style={styles.sectionTitle}>Tasks for {selectedDate}</Text>
 
       {selectedTasks.length === 0 ? (
-        <Text style={styles.emptyText}>
-          No tasks due on this date.
-        </Text>
+        <Text style={styles.emptyText}>No tasks due on this date.</Text>
       ) : (
         selectedTasks.map((task) => (
           <View key={task.id} style={styles.taskCard}>
-            <Text style={styles.taskTitle}>
-              {task.title}
-            </Text>
+            <Text style={styles.taskTitle}>{task.title}</Text>
 
-            <Text style={styles.info}>
-              Course: {task.course}
-            </Text>
+            <Text style={styles.info}>Course: {task.course}</Text>
 
-            <Text style={styles.info}>
-              Priority: {task.priority}
-            </Text>
+            <Text style={styles.info}>Priority: {task.priority}</Text>
 
             <Text style={styles.info}>
               Status: {task.completed ? "Completed" : "Upcoming"}
@@ -118,7 +104,12 @@ export default function CalendarScreen() {
 
       <TouchableOpacity
         style={styles.addButton}
-        onPress={() => router.push("/add-task")}
+        onPress={() =>
+          router.push({
+            pathname: "/add-task",
+            params: { dueDate: selectedDate },
+          })
+        }
       >
         <Text style={styles.buttonText}>+ Add New Task</Text>
       </TouchableOpacity>
