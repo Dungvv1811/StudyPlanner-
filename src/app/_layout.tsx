@@ -24,10 +24,11 @@ export default function RootLayout() {
         <AnimatedSplashOverlay />
 
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="index" />
           <Stack.Screen name="add-task" />
-          <Stack.Screen name="edit-task" />
           <Stack.Screen name="explore" />
+          <Stack.Screen name="edit-task" />
+          <Stack.Screen name="completed" />
         </Stack>
       </TaskProvider>
     </ThemeProvider>

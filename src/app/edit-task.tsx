@@ -1,5 +1,6 @@
 
 import { Task, useTasks } from "@/context/TaskContext";
+import { confirmDelete } from "@/utils/confirmDelete";
 import { validateDueDate } from "@/utils/validation";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
@@ -15,7 +16,8 @@ import {
 export default function EditTaskScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { tasks, updateTask } = useTasks();
+  const { tasks, updateTask, deleteTask } = useTasks();
+
 
   const task = tasks.find((item) => item.id === id);
 
@@ -118,9 +120,23 @@ export default function EditTaskScreen() {
         ))}
       </View>
 
-      <TouchableOpacity style={styles.saveButton} onPress={handleUpdate}>
-        <Text style={styles.saveText}>Save Changes</Text>
-      </TouchableOpacity>
+    
+<TouchableOpacity style={styles.saveButton} onPress={handleUpdate}>
+  <Text style={styles.saveText}>Save Changes</Text>
+</TouchableOpacity>
+
+<TouchableOpacity
+  style={styles.deleteButton}
+  onPress={() =>
+    confirmDelete(() => {
+      deleteTask(task.id);
+      router.back();
+    })
+  }
+>
+  <Text style={styles.saveText}>Delete Task</Text>
+</TouchableOpacity>
+
     </View>
   );
 }
@@ -178,12 +194,26 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "bold",
   },
-  saveButton: {
-    backgroundColor: "#4169E1",
-    padding: 16,
-    borderRadius: 10,
-    alignItems: "center",
-    marginTop: 30,
+ =
+saveButton: {
+  backgroundColor: "#4169E1",
+  padding: 16,
+  borderRadius: 10,
+  alignItems: "center",
+  marginTop: 30,
+},
+deleteButton: {
+  backgroundColor: "#E74C3C",
+  padding: 16,
+  borderRadius: 10,
+  alignItems: "center",
+  marginTop: 12,
+},
+saveText: {
+  color: "#FFFFFF",
+  fontWeight: "bold",
+},
+
   },
   saveText: {
     color: "#FFFFFF",
