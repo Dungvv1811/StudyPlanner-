@@ -1,15 +1,14 @@
-
 import { Task, useTasks } from "@/context/TaskContext";
 import { validateDueDate } from "@/utils/validation";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-    Alert,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 export default function AddTaskScreen() {
@@ -83,9 +82,7 @@ export default function AddTaskScreen() {
         }}
       />
 
-      {dateError !== "" && (
-        <Text style={styles.errorText}>{dateError}</Text>
-      )}
+      {dateError !== "" && <Text style={styles.errorText}>{dateError}</Text>}
 
       <Text style={styles.label}>Priority</Text>
 
