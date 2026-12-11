@@ -297,7 +297,12 @@ export default function CalendarScreen() {
       {/* Original add task navigation */}
       <TouchableOpacity
         style={styles.addButton}
-        onPress={() => router.push("/add-task")}
+        onPress={() =>
+          router.push({
+            pathname: "/add-task",
+            params: { dueDate: selectedDate },
+          })
+        }
       >
         <Text style={styles.buttonText}>+ Add New Task</Text>
       </TouchableOpacity>

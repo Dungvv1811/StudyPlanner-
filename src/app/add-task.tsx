@@ -1,6 +1,6 @@
 import { Task, useTasks } from "@/context/TaskContext";
 import { validateDueDate } from "@/utils/validation";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
   Alert,
@@ -12,18 +12,28 @@ import {
 } from "react-native";
 
 export default function AddTaskScreen() {
-  const [title, setTitle] = useState("");
-  const [course, setCourse] = useState("");
-  const [dueDate, setDueDate] = useState("");
-  const [priority, setPriority] = useState("Medium");
-  const [dateError, setDateError] = useState("");
-
   const router = useRouter();
   const { addTask } = useTasks();
 
+  // Get the date passed from Calendar
+  const { dueDate: selectedDate } = useLocalSearchParams<{
+    dueDate?: string;
+  }>();
+
+  const [title, setTitle] = useState("");
+  const [course, setCourse] = useState("");
+  const [dueDate, setDueDate] = useState(
+    typeof selectedDate === "string" ? selectedDate : ""
+  );
+  const [priority, setPriority] = useState("Medium");
+  const [dateError, setDateError] = useState("");
+
   const handleAddTask = () => {
     if (!title.trim() || !course.trim()) {
-      Alert.alert("Missing Information", "Please enter task title and course.");
+      Alert.alert(
+        "Missing Information",
+        "Please enter task title and course."
+      );
       return;
     }
 
@@ -71,7 +81,10 @@ export default function AddTaskScreen() {
 
       <Text style={styles.label}>Due Date (YYYY-MM-DD)</Text>
       <TextInput
-        style={[styles.input, dateError ? styles.inputError : null]}
+        style={[
+          styles.input,
+          dateError ? styles.inputError : null,
+        ]}
         placeholder="2026-12-10"
         placeholderTextColor="#94A3B8"
         value={dueDate}
@@ -110,7 +123,10 @@ export default function AddTaskScreen() {
         ))}
       </View>
 
-      <TouchableOpacity style={styles.addButton} onPress={handleAddTask}>
+      <TouchableOpacity
+        style={styles.addButton}
+        onPress={handleAddTask}
+      >
         <Text style={styles.addButtonText}>Add Task</Text>
       </TouchableOpacity>
     </View>
