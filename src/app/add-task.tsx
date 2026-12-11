@@ -73,8 +73,10 @@ export default function AddTaskScreen() {
       <TextInput
         style={[styles.input, dateError ? styles.inputError : null]}
         placeholder="2026-12-10"
+        placeholderTextColor="#94A3B8"
         value={dueDate}
-        keyboardType="numeric"
+        keyboardType="default"
+        maxLength={10}
         onChangeText={(text) => {
           const cleaned = text.replace(/[^0-9-]/g, "");
           setDueDate(cleaned);
