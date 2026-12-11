@@ -1,15 +1,14 @@
-
 import { Task, useTasks } from "@/context/TaskContext";
 import { validateDueDate } from "@/utils/validation";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
-    Alert,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 export default function AddTaskScreen() {
@@ -87,8 +86,10 @@ export default function AddTaskScreen() {
           dateError ? styles.inputError : null,
         ]}
         placeholder="2026-12-10"
+        placeholderTextColor="#94A3B8"
         value={dueDate}
-        keyboardType="numeric"
+        keyboardType="default"
+        maxLength={10}
         onChangeText={(text) => {
           const cleaned = text.replace(/[^0-9-]/g, "");
           setDueDate(cleaned);
@@ -96,9 +97,7 @@ export default function AddTaskScreen() {
         }}
       />
 
-      {dateError !== "" && (
-        <Text style={styles.errorText}>{dateError}</Text>
-      )}
+      {dateError !== "" && <Text style={styles.errorText}>{dateError}</Text>}
 
       <Text style={styles.label}>Priority</Text>
 

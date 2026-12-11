@@ -1,21 +1,21 @@
-
 import { Task, useTasks } from "@/context/TaskContext";
+import { confirmDelete } from "@/utils/confirmDelete";
 import { validateDueDate } from "@/utils/validation";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
-    Alert,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 export default function EditTaskScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { tasks, updateTask } = useTasks();
+  const { tasks, updateTask, deleteTask } = useTasks();
 
   const task = tasks.find((item) => item.id === id);
 
@@ -81,8 +81,10 @@ export default function EditTaskScreen() {
       <TextInput
         style={[styles.input, dateError ? styles.inputError : null]}
         placeholder="2026-12-10"
+        placeholderTextColor="#94A3B8"
         value={dueDate}
-        keyboardType="numeric"
+        keyboardType="default"
+        maxLength={10}
         onChangeText={(text) => {
           const cleaned = text.replace(/[^0-9-]/g, "");
           setDueDate(cleaned);
@@ -90,9 +92,7 @@ export default function EditTaskScreen() {
         }}
       />
 
-      {dateError !== "" && (
-        <Text style={styles.errorText}>{dateError}</Text>
-      )}
+      {dateError !== "" && <Text style={styles.errorText}>{dateError}</Text>}
 
       <Text style={styles.label}>Priority</Text>
 
@@ -120,6 +120,18 @@ export default function EditTaskScreen() {
 
       <TouchableOpacity style={styles.saveButton} onPress={handleUpdate}>
         <Text style={styles.saveText}>Save Changes</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.deleteButton}
+        onPress={() =>
+          confirmDelete(() => {
+            deleteTask(task.id);
+            router.back();
+          })
+        }
+      >
+        <Text style={styles.saveText}>Delete Task</Text>
       </TouchableOpacity>
     </View>
   );
@@ -178,12 +190,20 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "bold",
   },
+
   saveButton: {
     backgroundColor: "#4169E1",
     padding: 16,
     borderRadius: 10,
     alignItems: "center",
     marginTop: 30,
+  },
+  deleteButton: {
+    backgroundColor: "#E74C3C",
+    padding: 16,
+    borderRadius: 10,
+    alignItems: "center",
+    marginTop: 12,
   },
   saveText: {
     color: "#FFFFFF",
